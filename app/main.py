@@ -1,7 +1,9 @@
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, Depends, HTTPException, BackgroundTasks, status
 from fastapi.middleware.cors import CORSMiddleware
+from select import select
 from sqlalchemy.ext.asyncio import AsyncSession
+from app.auth.auth import get_password_hash
 from typing import List
 
 from app import schemas
@@ -51,6 +53,33 @@ async def lifespan(app: FastAPI):
                 print(f"✅ Added {len(RUSSIA_SOURCES)} sources")
             else:
                 print(f"✅ Found {len(sources)} existing sources")
+
+            print("👑 Checking for admin user...")
+
+            from sqlalchemy import select as sa_select
+
+            result = await db.execute(
+                sa_select(User).where(User.email == "admin@gmail.com")
+            )
+            admin = result.scalar_one_or_none()
+
+            if not admin:
+                print("📝 Creating default admin user...")
+                hashed_password = get_password_hash("12345")
+
+                admin_user = User(
+                    email="admin@gmail.com",
+                    username="admin",
+                    hashed_password=hashed_password,
+                    role="admin",
+                    is_active=True
+                )
+                db.add(admin_user)
+                await db.commit()
+                print("✅ Admin user created: admin@gmail.com / Admin123!")
+                print("⚠️  WARNING: Change password after first login!")
+            else:
+                print(f"✅ Admin already exists: {admin.email}")
 
         print("✅ Initialization complete")
         yield
