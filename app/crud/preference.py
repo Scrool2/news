@@ -58,18 +58,14 @@ async def get_personalized_feed(
         user_id: int,
         limit: int = 20
 ) -> List[Article]:
-    # Получаем предпочтения пользователя
     preferences = await get_user_preferences(db, user_id)
 
-    # Получаем прочитанные статьи
     read_articles = await get_user_read_articles(db, user_id)
 
-    # Создаем словарь весов категорий
     pref_dict = {ArticleCategory.GENERAL: 0.1}
     for pref in preferences:
         pref_dict[pref.category] = pref.weight
 
-    # Базовый запрос
     from sqlalchemy import case
     query = (
         select(Article)

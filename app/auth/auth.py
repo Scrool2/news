@@ -1,4 +1,3 @@
-# app/auth/auth.py
 from datetime import datetime, timedelta
 from typing import Optional
 from jose import JWTError, jwt
@@ -17,7 +16,6 @@ pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/auth/login")
 
 
-# ДОБАВЬТЕ ФУНКЦИИ ДЛЯ ПАРОЛЕЙ ЗДЕСЬ
 def get_password_hash(password: str) -> str:
     return pwd_context.hash(password)
 

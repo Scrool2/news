@@ -1,4 +1,3 @@
-# app/crud/user.py
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
@@ -34,7 +33,6 @@ async def create_user(db: AsyncSession, user: UserCreate):
         await db.commit()
         await db.refresh(db_user)
 
-        # Создаем начальные предпочтения
         from app.schemas import ArticleCategory
         for category in ArticleCategory:
             preference = UserPreference(

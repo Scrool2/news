@@ -86,7 +86,6 @@ class RSSParser:
                         'category': self._categorize_article(title, entry.get('summary', ''))
                     }
 
-                    # Ищем изображение
                     if hasattr(entry, 'media_content'):
                         for media in entry.media_content:
                             if media.get('type', '').startswith('image'):
@@ -116,7 +115,6 @@ class RSSParser:
 
         for article_data in articles_data:
             try:
-                # Проверяем, существует ли статья
                 existing = await get_article(db, article_data.get('source_url'))
                 if existing:
                     continue
@@ -142,7 +140,6 @@ class RSSParser:
         return saved_count
 
 
-# Источники новостей
 RUSSIA_SOURCES = [
     {
         "name": "РИА Новости",

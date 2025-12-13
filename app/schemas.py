@@ -20,7 +20,6 @@ class ArticleCategory(str, Enum):
     GENERAL = "general"
 
 
-# User schemas
 class UserBase(BaseModel):
     email: EmailStr
     username: str = Field(..., min_length=3, max_length=50)
@@ -53,7 +52,6 @@ class TokenData(BaseModel):
     email: Optional[str] = None
 
 
-# Article schemas
 class ArticleBase(BaseModel):
     title: str
     summary: Optional[str] = None
@@ -96,7 +94,6 @@ class ArticleFilter(BaseModel):
     offset: int = 0
 
 
-# News Source schemas
 class NewsSourceBase(BaseModel):
     name: str
     url: str
@@ -116,7 +113,6 @@ class NewsSourceResponse(NewsSourceBase):
     created_at: datetime
 
 
-# User Preference schemas
 class UserPreferenceBase(BaseModel):
     category: ArticleCategory
     weight: float = Field(0.0, ge=0.0, le=1.0)
