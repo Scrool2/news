@@ -53,6 +53,27 @@ async def get_user_read_articles(db: AsyncSession, user_id: int) -> List[int]:
     return [row[0] for row in result]
 
 
+async def remove_from_read_history(
+        db: AsyncSession,
+        user_id: int,
+        article_id: int
+) -> bool:
+    result = await db.execute(
+        select(ReadHistory).where(
+            ReadHistory.user_id == user_id,
+            ReadHistory.article_id == article_id
+        )
+    )
+    history_entry = result.scalar_one_or_none()
+
+    if history_entry:
+        await db.delete(history_entry)
+        await db.commit()
+        return True
+
+    return False
+
+
 async def get_personalized_feed(
         db: AsyncSession,
         user_id: int,

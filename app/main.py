@@ -314,6 +314,25 @@ async def mark_as_read(
     return {"message": "Article marked as read"}
 
 
+@app.delete("/api/articles/{article_id}/unread")
+async def mark_article_as_unread(
+        article_id: int,
+        db: AsyncSession = Depends(get_db),
+        current_user: User = Depends(get_current_active_user)
+):
+    success = await crud_preference.remove_from_read_history(
+        db, current_user.id, article_id
+    )
+
+    if success:
+        return {"message": "Article removed from read history"}
+    else:
+        raise HTTPException(
+            status_code=404,
+            detail="Article not found in read history"
+        )
+
+
 # Источники новостей
 @app.get("/api/sources/", response_model=List[schemas.NewsSourceResponse])
 async def read_sources(
